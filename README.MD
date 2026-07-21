@@ -60,6 +60,10 @@ MySQL credentials inside Docker:
 - Email: `admin@test.com`
 - Password: `admin123`
 
+## Postman Collection
+
+- `https://damraliyajenish74-8132728.postman.co/workspace/Jenis-Damraliya&apos;s-Workspace~802d8c92-7eaa-41de-8c05-bb1ae3794769/collection/56720994-b39ea88a-68d8-4432-a9ee-beb6997d1582?action=share&source=copy-link&creator=56720994`
+
 ## API Endpoints
 
 ### Authentication
