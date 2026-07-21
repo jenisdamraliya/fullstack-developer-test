@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+  backend-php:
+    build: ./backend-php
+    ports:
+      - "8000:80"
+    depends_on:
+      - db
+    volumes:
+      - ./backend-php:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASS=root
+      - DB_NAME=jenis_test
+    
+    command: >
+      sh -c "php migrate.php && apache2-foreground"
+
+  frontend-vue:
+    build: ./frontend-vue
+    ports:
+      - "3001:80"
+    volumes:
+      - ./frontend-vue:/var/www/html
+    
+    command: >
+      sh -c "php -S 0.0.0.0:80 -t /var/www/html"
+
+  db:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jenis_test
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
